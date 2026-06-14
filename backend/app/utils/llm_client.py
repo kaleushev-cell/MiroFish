@@ -3,6 +3,7 @@ LLM客户端封装
 统一使用OpenAI格式调用
 """
 
+import os
 import json
 import re
 from typing import Optional, Dict, Any, List
@@ -29,7 +30,8 @@ class LLMClient:
         
         self.client = OpenAI(
             api_key=self.api_key,
-            base_url=self.base_url
+            base_url=self.base_url,
+            timeout=float(os.environ.get("MODEL_TIMEOUT", 600)),
         )
     
     def chat(
